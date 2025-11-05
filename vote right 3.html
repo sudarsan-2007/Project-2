@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteRight – Results</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded-2xl shadow-md w-96 border border-gray-300 text-center">
+    <h1 class="text-2xl font-bold mb-4">Live Election Results</h1>
+
+    <ul class="space-y-2 text-lg">
+      <li>Candidate A: <span id="countA">0</span></li>
+      <li>Candidate B: <span id="countB">0</span></li>
+      <li>Candidate C: <span id="countC">0</span></li>
+    </ul>
+
+    <button id="refreshBtn" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+      Refresh Results
+    </button>
+
+    <div class="mt-4">
+      <a href="index.html" class="text-blue-600 underline">Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    function updateResults() {
+      const votes = JSON.parse(localStorage.getItem("votes")) || { A: 0, B: 0, C: 0 };
+      document.getElementById('countA').textContent = votes.A;
+      document.getElementById('countB').textContent = votes.B;
+      document.getElementById('countC').textContent = votes.C;
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', updateResults);
+    updateResults();
+  </script>
+</body>
+</html>

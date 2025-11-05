@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteRight – Voting Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded-2xl shadow-md w-96 border border-gray-300">
+    <h1 class="text-2xl font-bold text-center mb-4">VoteRight – College Election</h1>
+
+    <form id="voteForm" class="space-y-3">
+      <label class="flex items-center border rounded-lg p-2">
+        <input type="radio" name="candidate" value="A" class="mr-2">
+        <span>Candidate A</span>
+      </label>
+
+      <label class="flex items-center border rounded-lg p-2">
+        <input type="radio" name="candidate" value="B" class="mr-2">
+        <span>Candidate B</span>
+      </label>
+
+      <label class="flex items-center border rounded-lg p-2">
+        <input type="radio" name="candidate" value="C" class="mr-2">
+        <span>Candidate C</span>
+      </label>
+
+      <button type="submit" id="voteBtn"
+        class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg mt-2">
+        Submit Vote
+      </button>
+    </form>
+
+    <div id="message" class="text-center mt-4 font-semibold"></div>
+
+    <div class="text-center mt-4">
+      <a href="results.html" class="text-blue-600 underline">View Results</a>
+    </div>
+  </div>
+
+  <script>
+    const voteCounts = JSON.parse(localStorage.getItem("votes")) || { A: 0, B: 0, C: 0 };
+    let hasVoted = localStorage.getItem("hasVoted") === "true";
+
+    document.getElementById('voteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (hasVoted) {
+        document.getElementById('message').textContent = "You have already voted!";
+        document.getElementById('message').classList.add('text-red-600');
+        return;
+      }
+
+      const selected = document.querySelector('input[name="candidate"]:checked');
+      if (!selected) {
+        document.getElementById('message').textContent = "Please select a candidate.";
+        document.getElementById('message').classList.add('text-red-600');
+        return;
+      }
+
+      const candidate = selected.value;
+      voteCounts[candidate]++;
+      localStorage.setItem("votes", JSON.stringify(voteCounts));
+      localStorage.setItem("hasVoted", "true");
+      hasVoted = true;
+
+      document.getElementById('message').textContent = `Thank you for voting for Candidate ${candidate}!`;
+      document.getElementById('message').classList.remove('text-red-600');
+      document.getElementById('message').classList.add('text-green-600');
+
+      document.getElementById('voteBtn').disabled = true;
+      document.getElementById('voteBtn').classList.add('bg-gray-400', 'cursor-not-allowed');
+    });
+  </script>
+</body>
+</html>
